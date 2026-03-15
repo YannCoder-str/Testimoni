@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testimoni Yann Coder</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06080c;--surface:#0a0d12;--card:#0d1018;--card2:#101520;
+  --border:rgba(255,255,255,0.065);--accent:#5de4c7;--gold:#f4c05a;
+  --blue:#89b4fa;--text:#d0d8ee;--sub:#5a6a7e;--dim:#2e3d4e;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none}
+
+/* cursor */
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999}
+#cur{width:8px;height:8px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:translate(-50%,-50%);transition:transform .15s}
+#cur2{width:28px;height:28px;border:1px solid rgba(93,228,199,.35);transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+
+/* bg layers */
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.6}
+#bgc{position:fixed;inset:0;z-index:0;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,black 20%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:500px;top:-200px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(93,228,199,.09),transparent 70%);animation:p1 9s ease-in-out infinite alternate}
+.orb2{width:350px;height:350px;bottom:10%;right:-100px;background:radial-gradient(circle,rgba(137,180,250,.07),transparent 70%);animation:p2 11s 2s ease-in-out infinite alternate}
+.orb3{width:280px;height:280px;bottom:30%;left:-80px;background:radial-gradient(circle,rgba(244,192,90,.05),transparent 70%);animation:p2 13s 1s ease-in-out infinite alternate}
+@keyframes p1{from{opacity:.7}to{opacity:1.2}}
+@keyframes p2{from{opacity:.5;transform:scale(1)}to{opacity:1;transform:scale(1.15)}}
+
+.page{position:relative;z-index:1}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative}
+.badge-top{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px;background:var(--card);opacity:0;animation:fadeUp .7s .2s forwards}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:dotP 2s ease-in-out infinite}
+@keyframes dotP{0%,100%{box-shadow:0 0 4px var(--accent)}50%{box-shadow:0 0 14px var(--accent),0 0 22px rgba(93,228,199,.3)}}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(40px,8vw,80px);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px;opacity:0;animation:fadeUp .9s .35s forwards}
+.hero-title em{font-style:italic;background:linear-gradient(135deg,var(--accent),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;color:var(--sub);letter-spacing:.04em;max-width:420px;line-height:1.7;margin-bottom:48px;opacity:0;animation:fadeUp .7s .5s forwards}
+.stats-row{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .65s forwards}
+.stat{text-align:center}
+.stat-n{font-family:'DM Serif Display',serif;font-size:36px;color:var(--accent);line-height:1;margin-bottom:4px}
+.stat-l{font-size:10px;color:var(--sub);letter-spacing:.15em;text-transform:uppercase}
+.stat-sep{width:1px;background:var(--border);align-self:stretch}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeUp .6s 1.2s forwards}
+.scroll-cue span{font-size:9px;color:var(--dim);letter-spacing:.15em;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:sD 2s ease-in-out infinite}
+@keyframes sD{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.01%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ── SECTION ── */
+.section{padding:80px 24px;max-width:1100px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--accent);opacity:.4}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(26px,5vw,42px);letter-spacing:-.02em;margin-bottom:48px;line-height:1.15}
+.section-title em{font-style:italic;color:var(--accent)}
+
+/* ── FEATURED ── */
+.featured-card{background:var(--card);border:1px solid rgba(93,228,199,.15);border-radius:20px;padding:40px;position:relative;overflow:hidden;margin-bottom:20px;opacity:0;transform:translateY(24px)}
+.featured-card.visible{animation:cardIn .8s cubic-bezier(.16,1,.3,1) forwards}
+.featured-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--blue),transparent);animation:sL 3s ease-in-out infinite}
+@keyframes sL{0%,100%{opacity:.4}50%{opacity:1}}
+.featured-badge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(93,228,199,.25);border-radius:999px;padding:4px 12px;margin-bottom:20px;background:rgba(93,228,199,.05)}
+.featured-msg{font-family:'DM Serif Display',serif;font-size:clamp(17px,3vw,24px);font-style:italic;line-height:1.55;color:var(--text);margin-bottom:24px}
+.featured-msg::before{content:'\201C';color:var(--accent);margin-right:4px}
+.featured-msg::after{content:'\201D';color:var(--accent);margin-left:4px}
+.quote-mark{font-family:'DM Serif Display',serif;font-size:64px;line-height:.7;color:var(--accent);opacity:.12;position:absolute;top:18px;right:22px;user-select:none}
+
+/* ── TCARD ── */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;opacity:0;transform:translateY(30px)}
+.tcard.visible{animation:cardIn .7s cubic-bezier(.16,1,.3,1) forwards}
+.tcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(93,228,199,.03),transparent 60%);opacity:0;transition:opacity .3s}
+.tcard:hover{border-color:rgba(93,228,199,.22);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.tcard:hover::before{opacity:1}
+.tcard::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.025) 50%,transparent 70%);transform:translateX(-100%);transition:transform .6s ease}
+.tcard:hover::after{transform:translateX(100%)}
+.stars{display:flex;gap:3px;margin-bottom:14px}
+.star{font-size:13px;color:var(--gold);filter:drop-shadow(0 0 4px rgba(244,192,90,.4));animation:starP .4s ease forwards;opacity:0;transform:scale(0)}
+.tcard.visible .star:nth-child(1){animation-delay:.10s}.tcard.visible .star:nth-child(2){animation-delay:.18s}.tcard.visible .star:nth-child(3){animation-delay:.26s}.tcard.visible .star:nth-child(4){animation-delay:.34s}.tcard.visible .star:nth-child(5){animation-delay:.42s}
+@keyframes starP{to{opacity:1;transform:scale(1)}}
+.tcard-msg{font-size:13.5px;line-height:1.75;color:var(--text);margin-bottom:20px;font-weight:300}
+.tcard-divider{height:1px;background:var(--border);margin-bottom:16px}
+.tcard-author{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--card2);flex-shrink:0;position:relative;overflow:hidden}
+.avatar-ring{position:absolute;inset:-2px;border-radius:50%;border:1.5px solid transparent;background:linear-gradient(135deg,var(--accent),var(--blue)) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.author-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.author-role{font-size:10px;color:var(--sub);letter-spacing:.04em}
+.platform{position:absolute;top:20px;left:24px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--sub);letter-spacing:.1em;text-transform:uppercase;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 9px}
+.price-tag{position:absolute;top:20px;right:22px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:.08em;background:rgba(93,228,199,.06);border:1px solid rgba(93,228,199,.18);border-radius:999px;padding:3px 9px}
+
+
+
+
+/* ── MARQUEE ── */
+.marquee-wrap{padding:0 0 80px;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.mitem{display:flex;align-items:center;gap:10px;margin-right:44px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--sub);letter-spacing:.08em}
+.mitem .mdot{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ── CTA ── */
+.cta-wrap{padding:60px 24px 100px;text-align:center;max-width:600px;margin:0 auto}
+.cta-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:52px 40px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px)}
+.cta-box.visible{animation:cardIn .8s cubic-bezier(.16,1,.3,1) forwards}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(93,228,199,.05),transparent)}
+.cta-title{font-family:'DM Serif Display',serif;font-size:32px;margin-bottom:12px;letter-spacing:-.02em}
+.cta-title em{font-style:italic;color:var(--accent)}
+.cta-sub{font-size:13px;color:var(--sub);margin-bottom:28px;line-height:1.7}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.08em;padding:14px 28px;border-radius:10px;text-decoration:none;transition:box-shadow .3s,transform .2s,background .2s;position:relative;z-index:1}
+.cta-btn:hover{box-shadow:0 0 24px rgba(93,228,199,.45),0 8px 24px rgba(0,0,0,.4);transform:translateY(-2px);background:#7aecda}
+
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;position:relative;z-index:1}
+footer span{color:var(--sub)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:640px){
+  .section{padding:60px 18px}
+  .featured-card{padding:28px 22px}
+  .stats-row{gap:24px}
+  .stat-sep{display:none}
+  .cta-box{padding:36px 24px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="bgc"></canvas>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="page">
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="badge-top"><div class="badge-dot"></div>verified reviews</div>
+  <h1 class="hero-title">Testimoni<br><em>Yann Coder</em></h1>
+  <p class="hero-sub">Kata mereka yang sudah order landing page & website. Nyata, jujur, dan terbukti.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-n" id="sc1">0</div><div class="stat-l">Project Selesai</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-n" id="sc2">0</div><div class="stat-l">Klien Puas</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-n">5.0</div><div class="stat-l">Rating</div></div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div><span>scroll</span></div>
+</section>
+
+<!-- ── FEATURED ── -->
+<div class="section" style="padding-bottom:0">
+  <div class="section-label">// highlight</div>
+  <h2 class="section-title">Yang <em>Mereka</em> Katakan</h2>
+  <div class="featured-card" data-reveal>
+    <div class="quote-mark">"</div>
+    <div class="featured-badge">⭐ Ulasan Unggulan</div>
+    <p class="featured-msg">
+      Minta buatin landing page buat jualan produk skincare, bayar 75 ribu. Hasilnya BAGUS BANGET — animasinya halus, loading cepet, dan desainnya bikin produk makin keliatan premium. Orderan langsung naik setelah pakai landing page dari Yann!
+    </p>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="avatar" style="width:48px;height:48px;font-size:22px;"><div class="avatar-ring"></div>👩</div>
+      <div>
+        <div class="author-name" style="font-size:15px;">Salsabila Putri</div>
+        <div class="author-role">Landing Page Produk Skincare · WhatsApp · 75rb</div>
+      </div>
+      <div style="display:flex;gap:2px;margin-left:auto">
+        <span style="color:var(--gold);font-size:15px;filter:drop-shadow(0 0 5px rgba(244,192,90,.5))">★★★★★</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TESTI GRID ── -->
+<div class="section">
+  <div class="testi-grid">
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">50rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Minta landing page buat jasa titip oleh-oleh, cuma 50 ribu udah dapet desain yang keren banget. Ada form order, nomor WA langsung, sama foto produk yang rapi. Hasilnya gak nyangka seharga itu!</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👩</div>
+        <div><div class="author-name">Nadya Aulia</div><div class="author-role">Landing Page Jastip</div></div>
+      </div>
+    </div>
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">75rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Order landing page buat promosi jasa desain grafis saya. Dikerjain dalam sehari langsung jadi, desainnya clean dan profesional. Klien yang lihat pada nanya siapa yang bikin webnya haha. Gas order lagi!</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👨</div>
+        <div><div class="author-name">Raffi Dermawan</div><div class="author-role">Landing Page Jasa Desain</div></div>
+      </div>
+    </div>
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">25rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Butuh halaman sederhana buat tugas kuliah, budget cuma 25rb. Yann tetep ngerjainnya serius dan hasilnya jauh lebih bagus dari ekspektasi. Dosen langsung kasih nilai bagus. Recommended buat mahasiswa!</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👨</div>
+        <div><div class="author-name">Fajar Maulana</div><div class="author-role">Web Tugas Kuliah</div></div>
+      </div>
+    </div>
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">100rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Minta landing page lengkap buat UMKM catering saya, ada menu, galeri foto, dan form pemesanan. Bayar 100 ribu dapet hasil yang udah kayak website mahal. Revisi juga dilayanin sabar. Puas banget kak!</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👩</div>
+        <div><div class="author-name">Ibu Wulandari</div><div class="author-role">Landing Page UMKM Catering</div></div>
+      </div>
+    </div>
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">50rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Cari jasa bikin landing page yang murah tapi ga murahan, nemu Yann dari rekomendasi temen. Beneran worth it! Desainnya modern, ada animasi keren, dan mobile-friendly banget. Nanti balik lagi buat upgrade!</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👩</div>
+        <div><div class="author-name">Tiara Nabilah</div><div class="author-role">Landing Page Jualan Online</div></div>
+      </div>
+    </div>
+
+    <div class="tcard" data-reveal>
+      <div class="quote-mark">"</div>
+      <div class="platform">WhatsApp</div>
+      <div class="price-tag">75rb</div>
+      <div style="height:28px"></div>
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="tcard-msg">Buka les privat dan butuh halaman promosi online. Yann buatin landing page yang simpel tapi elegan banget, ada jadwal les, harga, dan tombol WA langsung. Murid baru langsung masuk lewat web! Top banget.</p>
+      <div class="tcard-divider"></div>
+      <div class="tcard-author">
+        <div class="avatar"><div class="avatar-ring"></div>👩</div>
+        <div><div class="author-name">Kak Rena Safitri</div><div class="author-role">Landing Page Les Privat</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-wrap">
+  <div class="cta-box" data-reveal>
+    <h2 class="cta-title">Mau Landing Page <em>Kamu</em>?</h2>
+    <p class="cta-sub">Mulai dari 25 ribu, dikerjain serius, revisi sampai puas. Hubungi Yann Coder sekarang!</p>
+    <a class="cta-btn" href="https://wa.me/6285712259432" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat di WhatsApp
+    </a>
+  </div>
+</div>
+
+<footer>© 2025 <span>Yann Coder</span> · All rights reserved</footer>
+</div>
+
+<script>
+/* cursor */
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.left=mx+'px';cur.style.top=my+'px';cur2.style.left=cx+'px';cur2.style.top=cy+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,.tcard,.featured-card,.cta-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur2.style.width='44px';cur2.style.height='44px';cur2.style.borderColor='rgba(93,228,199,.6)';});
+  el.addEventListener('mouseleave',()=>{cur2.style.width='28px';cur2.style.height='28px';cur2.style.borderColor='rgba(93,228,199,.35)';});
+});
+
+/* particles */
+const cv=document.getElementById('bgc'),ct=cv.getContext('2d');
+let W,H,ps=[];
+function rsz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+class P{constructor(){this.r2();}r2(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*.8+.3;this.vy=-(Math.random()*.3+.1);this.vx=(Math.random()-.5)*.15;this.a=Math.random()*.4+.1;this.l=0;this.m=Math.random()*200+100;this.c=Math.random()>.5?'93,228,199':'137,180,250';}u(){this.x+=this.vx;this.y+=this.vy;this.l++;if(this.l>this.m||this.y<-10)this.r2();}d(){const p=this.l/this.m,a=this.a*(1-Math.abs(p-.5)*2);ct.beginPath();ct.arc(this.x,this.y,this.r,0,Math.PI*2);ct.fillStyle=`rgba(${this.c},${a})`;ct.fill();}}
+for(let i=0;i<90;i++)ps.push(new P());
+(function loop(){ct.clearRect(0,0,W,H);ps.forEach(p=>{p.u();p.d();});requestAnimationFrame(loop);})();
+
+/* reveal */
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.1});
+document.querySelectorAll('[data-reveal]').forEach((el,i)=>{el.style.animationDelay=(i*.07)+'s';ro.observe(el);});
+
+/* countup */
+function cu(el,t){let n=0,s=Math.max(1,Math.ceil(t/40));const id=setInterval(()=>{n=Math.min(n+s,t);el.textContent=n+'+';if(n>=t)clearInterval(id);},35);}
+const so=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){cu(document.getElementById('sc1'),50);cu(document.getElementById('sc2'),30);so.disconnect();}});},{threshold:.5});
+so.observe(document.querySelector('.stats-row'));
+
+/* marquee */
+const words=['Landing Page','Fast Delivery','Clean Code','Mulai 25rb','Mobile Friendly','Revisi Sampai Puas','WhatsApp Ready','Animasi Keren','Profesional','Terpercaya','1 Hari Jadi','Harga Terjangkau'];
+const track=document.getElementById('marquee');
+[...words,...words].forEach(w=>{const d=document.createElement('div');d.className='mitem';d.innerHTML=`<span class="mdot"></span>${w}`;track.appendChild(d);});
+</script>
+</body>
+</html>
